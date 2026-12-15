@@ -2,6 +2,8 @@
 
 Sleep in your car in GTA VI single-player. Park for a quick nap, wait out the night, or wake up in time for an evening job. If your partner is riding with you, you can both rest on the same stop.
 
+![Pull Over & Rest gameplay showing the rest menu and time passing while the car is parked](docs/gameplay.webp)
+
 **[GitHub Releases](https://github.com/VladimirTutin/Pull-Over-Rest/releases)** · [Installation](#installation) · [Controls](#controls) · [Enhanced parking spaces](#enhanced-parking-spaces) · [How detection works](#how-detection-works) · [Troubleshooting](#troubleshooting)
 
 ## What happens when you rest
