@@ -154,9 +154,9 @@ uint64_t* nativeCall(){
         unsigned expected[]={0x760a9c6f,0x84543902,0xf19be385,0x5181713d,0xb73bca77,0x3b24c470};
         if(pad){
             if(id==0x2F2E9D7635DB0AD7ull){assert(args[1]==3);++priorities;return result;}
-            const unsigned keys[]={0x84543902,0xf19be385,0x5181713d,0xe3bf959b,0xd51b784f,0x3b24c470};
+            const unsigned keys[]={0x84543902,0xf19be385,0xd51b784f,0xe3bf959b,0x5181713d,0x3b24c470};
             if(id==0x6B5F7DA74ACAD48Bull){assert(args[1]==keys[ix]);return result;}
-            if(id==0xBF10F9E81F09A0F9ull){assert(frames||ix!=2);result[0]=frames&&ix+1==menuTest;return result;}
+            if(id==0xBF10F9E81F09A0F9ull){assert(frames||ix!=4);result[0]=frames&&ix+1==menuTest;return result;}
         }
         const unsigned labels[]={0xb193d583,0xe640a70c,0x49ecee63,0xb0a67b9f,0x22b4cdf1,0x34b5c157};
         switch(id){
@@ -173,7 +173,8 @@ uint64_t* nativeCall(){
             case 0x5DD527460855D969ull:case 0xC59CF2DE75F04B2Full:case 0x021F8A118EDEA533ull:break;
             case 0x22EA7656CB8B9604ull:result[0]=1;break;
             case 0x4A7480D7F2FF1220ull:result[0]=!(partialHud&&ix==2);break;
-            case 0xFF799680DE19F1DCull:result[0]=ix==4&&menuTest!=5;break;
+            // Only keyboard Context stays pressed. The controller A release is simulated above.
+            case 0xFF799680DE19F1DCull:result[0]=!pad&&ix==4&&menuTest!=5;break;
             case 0xBF10F9E81F09A0F9ull:assert(frames==1);result[0]=ix+1==menuTest||ix==4;break;
             case 0xB2EC30A6FF121772ull:assert(ix==freed);++freed;break;
             default:assert(false);
@@ -575,7 +576,7 @@ void scriptWait(DWORD){
             assert(shown&&completed==1);assert(mainReset);
             if(scenario("CR_NATIVE_A")){
                 // Release the opening A hold, then abort one separate choice.
-                assert(rowReset==2&&resetMask==(4u|(menuTest==1?2u:1u)));
+                assert(rowReset==2&&resetMask==(16u|(menuTest==1?2u:1u)));
             }else assert(rowReset==1);
             assert(added&&removed&&added==removed+(hud!=0));
             puts("PASS: HUD registration, native choices, cleanup");

@@ -47,10 +47,11 @@ struct DurationActions {
         if(active||failed)return;
         if(!RestAction::supported()||!nativeExists(0x6A8DA5B50C5DE432ull))return fail();
         pad=restPrompt.pad();
-        if(pad)held|=padPages::openingHold;
+        if(pad)held|=padPages::openingHold(page);
+        else logLine("Pull Over & Rest six / keyboard");
         bool priority=pad&&!page&&nativeExists(0x2F2E9D7635DB0AD7ull);
         if(pad&&!page){
-            logLine("Pull Over & Rest six / context X Y");
+            logLine("Pull Over & Rest six / Down Left Y X A B");
             logLine(priority?"Pull Over & Rest native prompt priority 3":"Pull Over & Rest native priority unavailable");
         }
         unsigned expanded=0;

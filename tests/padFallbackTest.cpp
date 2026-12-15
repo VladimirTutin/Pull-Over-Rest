@@ -31,7 +31,7 @@ namespace cleanup{
 void remember(int,int){}
 bool hourText(int,int,bool){return true;}
 int state(int h){
-    if(h<=6&&!allowFaces)return h==4||h==5?0:64;
+    if(h<=6&&!allowFaces)return keys[h]==0xe3bf959bu||keys[h]==0xd51b784fu?0:64;
     return 64;
 }
 }
@@ -68,12 +68,13 @@ int main(){
   durations.clear();assert(allocated==deleted);
  }
  allowFaces=true;
- for(int choice:{3,4,5}){
+ for(int choice:{0,1,2,3,4,5}){
   allocated=deleted=0;pressed=0;durations.start();
   for(int i=0;i<20;i++)assert(durations.poll()==-1);
   assert(!durations.page&&allocated==6&&!deleted);
-  assert(keys[4]==0xe3bf959bu&&keys[5]==0xd51b784fu);
-  pressed=keys[1+choice];assert(durations.poll()==choice);
+  constexpr unsigned hudOrder[]={0x84543902u,0xf19be385u,0xd51b784fu,0xe3bf959bu,0x5181713du,0x3b24c470u};
+  for(int i=0;i<6;i++)assert(keys[i+1]==hudOrder[i]);
+  pressed=hudOrder[choice];assert(durations.poll()==choice);
   durations.clear();assert(allocated==deleted);
  }
  puts("PASS: priority, six face layout, persistent suppression, fallback pages, A guard, B cancel");

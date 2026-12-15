@@ -34,13 +34,13 @@ Park in an eligible space, stay in the driver's seat, and stop completely for ab
 | Open Rest | Hold A | Hold E or K |
 | Rest 1 hour | D-pad ↓ | ↑ |
 | Rest 4 hours | D-pad ← | ↓ |
-| Rest 6 hours | A | ← |
+| Rest 6 hours | Y | ← |
 | Morning · 7 AM | X | Space |
-| Night · 9 PM | Y | E |
+| Night · 9 PM | A | E |
 | Cancel | B | Ctrl |
 | Save or remove a custom resting spot | — | Ctrl+Shift+K |
 
-Release **A** before selecting a duration. If choices are hidden, the menu switches to pages with **A** for Next and **B** for Cancel on every page. Outside the menu X keeps its normal game binding. Follow the on-screen prompts if you've changed your bindings. Once you confirm a time, controls lock until the camera returns.
+Release **A** before selecting a duration. If the game displays keyboard keys for the controller layout, follow the on-screen prompts. If choices are hidden, the menu switches to pages with **A** for Next and **B** for Cancel on every page. Outside the menu X keeps its normal game binding. Follow the on-screen prompts if you've changed your bindings. Once you confirm a time, controls lock until the camera returns.
 
 ### Custom resting spots
 
